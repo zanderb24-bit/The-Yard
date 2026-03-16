@@ -1,1 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>The Yard</title>
 
+<style>
+body{
+  font-family:Arial;
+  margin:0;
+  background:#f2f2f2;
+}
+
+h2{
+  padding:10px;
+}
+
+#container{
+  position:relative;
+  display:inline-block;
+}
+
+#map{
+  max-width:100%;
+  display:block;
+}
+
+.marker{
+  position:absolute;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:#1e5eff;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  cursor:grab;
+  user-select:none;
+  border:2px solid white;
+  box-shadow:0 2px 6px rgba(0,0,0,0.4);
+}
+</style>
+</head>
+
+<body>
+
+<h2>Interactive Yard Map (Drag numbers)</h2>
+
+<div id="container">
+  <img id="map" src="assets/yard-plan.png">
+
+  <div class="marker" style="top:120px;left:260px">1</div>
+  <div class="marker" style="top:120px;left:300px">2</div>
+  <div class="marker" style="top:120px;left:340px">3</div>
+  <div class="marker" style="top:160px;left:360px">4</div>
+  <div class="marker" style="top:160px;left:400px">5</div>
+  <div class="marker" style="top:160px;left:440px">6</div>
+  <div class="marker" style="top:160px;left:480px">7</div>
+  <div class="marker" style="top:210px;left:540px">8</div>
+  <div class="marker" style="top:240px;left:540px">9</div>
+  <div class="marker" style="top:250px;left:320px">10</div>
+  <div class="marker" style="top:290px;left:320px">11</div>
+  <div class="marker" style="top:330px;left:320px">12</div>
+</div>
+
+<script>
+const markers = document.querySelectorAll('.marker');
+
+markers.forEach(marker=>{
+
+let offsetX, offsetY;
+
+marker.addEventListener('mousedown', e=>{
+  offsetX = e.offsetX;
+  offsetY = e.offsetY;
+
+  function move(e){
+    marker.style.left = (e.pageX - offsetX) + 'px';
+    marker.style.top = (e.pageY - offsetY) + 'px';
+  }
+
+  function stop(){
+    document.removeEventListener('mousemove',move);
+    document.removeEventListener('mouseup',stop);
+  }
+
+  document.addEventListener('mousemove',move);
+  document.addEventListener('mouseup',stop);
+});
+
+});
+</script>
+
+</body>
+</html>
